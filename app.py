@@ -77,7 +77,7 @@ Zwei Spediteure können sich jede Woche eine Rückladung anbieten. Einzeln betra
 
 Treffen sich beide jede Woche **wieder**, kann **Tit-for-Tat** helfen: in der ersten Woche anbieten, danach tun, was der andere zuletzt getan hat. Wer nur nutzt, bekommt in der nächsten Woche selbst nichts angeboten.
 
-Entscheidend ist der **Schatten der Zukunft**: die Wahrscheinlichkeit, dass die Beziehung nach einer Woche weiterläuft. Erst ab einer Schwelle hält die Drohung. Die Demo rechnet diese Schwelle exakt aus und prüft jede mögliche Abweichung, nicht nur einige. Kooperation ist dabei ein stabiler Zustand unter mehreren, keine Vorhersage.
+Entscheidend ist der **Schatten der Zukunft**: die Wahrscheinlichkeit, dass die Beziehung nach einer Woche weiterläuft. Erst ab einer Schwelle reicht die Drohung aus. Die Demo rechnet diese Schwelle exakt aus und prüft jede mögliche Abweichung, nicht nur einige. Kooperation ist dabei ein stabiler Zustand unter mehreren, keine Vorhersage.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/tit-for-tat-erklaert.html)
         """
@@ -297,7 +297,7 @@ weiter, also zählt Runde $t$ mit Gewicht $\delta^t$ und die erwartete Dauer ist
 bilden einen gemeinsamen Zustand $(s_A, s_B)$, der die Spur eindeutig festlegt. Der diskontierte Wert löst
 $V(s) = u(s) + \delta\, V(s')$, also das lineare System $(I - \delta P)\,V = u$.
 
-**Beste Antwort.** Gegen einen festen Automaten ist dessen Zustandsmenge der gesamte relevante Zustand eines Entscheidungsprozesses:
+**Beste Antwort.** Gegen einen festen Automaten ist dessen Zustandsmenge der gesamte relevante Zustand eines Markov-Entscheidungsprozesses (MDP):
 $W(s) = \max_{x \in \{C,D\}} \big[\, u(x, \text{Aktion}(s)) + \delta\, W(s'(s,x)) \,\big]$. Das Maximum läuft über **alle** Strategien, nicht nur über die
 sechs der Demo. Gelöst wird per Politikiteration. Ein Paar ist ein **Gleichgewicht**, wenn $V(A,B) \ge W_B(0)$ und $V(B,A) \ge W_A(0)$.
 

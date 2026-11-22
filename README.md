@@ -20,7 +20,7 @@ Wahrscheinlichkeit, dass die Beziehung nach einer Woche weiterläuft) hält Tit-
 
 Strategien sind endliche Automaten: je Zustand eine Aktion, der Folgezustand hängt von der letzten Aktion des Gegners ab. Sechs stehen zur Wahl: Immer kooperieren,
 Immer defektieren, Tit-for-Tat, Grim Trigger, Tit-for-Two-Tats und Pavlov (Win-Stay-Lose-Shift). Der diskontierte Wert eines Paares ist die Lösung eines linearen
-Systems über die gemeinsamen Zustände; die **beste Antwort** auf einen festen Automaten ist ein Entscheidungsprozess über dessen Zustände und läuft über **alle**
+Systems über die gemeinsamen Zustände; die **beste Antwort** auf einen festen Automaten ist ein Markov-Entscheidungsprozess (MDP) über dessen Zustände und läuft über **alle**
 Strategien, nicht nur über die sechs. Ein Paar ist ein Gleichgewicht, wenn keine Seite durch irgendeine Abweichung gewinnt. Formeln im 📐-Expander der App.
 
 ## Methodik
