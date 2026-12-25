@@ -5,7 +5,7 @@ Drei Orakel, jeweils ein anderer Weg als der des Kerns:
 1. Wert eines Paares: abgeschnittene Summe über 400 simulierte Runden gegen das lineare System des Kerns.
 2. Bestantwort: (a) Aufzählung aller stationären Politiken mit je einem linearen System, (b) Wertiteration mit Abbruchtoleranz,
    beide gegen die Politikiteration des Kerns.
-3. Schwelle: die geschlossene Formel von Axelrod (1984) über alle Auszahlungs-Kombinationen der Regler gegen die rechnerisch
+3. Schwelle: die geschlossene Formel von Axelrod und Hamilton (1981) über alle Auszahlungs-Kombinationen der Regler gegen die rechnerisch
    bestimmte Schwelle des Kerns."""
 
 import itertools

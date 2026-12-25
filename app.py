@@ -59,10 +59,9 @@ st.title("🔁 Tit-for-Tat und der Schatten der Zukunft")
 st.markdown(
     """
 Zwei Spediteure fahren dieselbe Relation. Jede Woche kann jeder eine **Rückladung anbieten** (kooperieren) oder die des anderen **nur nutzen**
-(defektieren). Im Einmalspiel lohnt Defektion immer, das zeigt [nash-demo](https://sebastianhanisch-nash-demo.streamlit.app/) für
-Überlastungsspiele. Treffen sich beide **wieder**, kann die Drohung der Vergeltung Kooperation stabil halten, aber nur, wenn die Beziehung lang genug
-weiterläuft: Das ist der **Schatten der Zukunft** δ. Diese Demo prüft **exakt**, ab welchem δ Tit-for-Tat und seine Verwandten halten, gegen
-*jede* mögliche Abweichung.
+(defektieren). Im Einmalspiel lohnt Defektion immer. Treffen sich beide **wieder**, kann die Drohung der Vergeltung Kooperation stabil halten, aber nur,
+wenn die Beziehung lang genug weiterläuft: Das ist der **Schatten der Zukunft** δ. Diese Demo bestimmt, ab welchem δ Tit-for-Tat und seine Verwandten halten:
+geprüft wird gegen *jede* Strategie als Abweichung von der ersten Woche an.
 
 Weiter unten: drei Experimente (**🔬**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Eigennutz und die
 Auszahlungen sind Modellannahmen (gewählt, nicht gemessen), kein Befund über echte Spediteure.
@@ -77,7 +76,7 @@ Zwei Spediteure können sich jede Woche eine Rückladung anbieten. Einzeln betra
 
 Treffen sich beide jede Woche **wieder**, kann **Tit-for-Tat** helfen: in der ersten Woche anbieten, danach tun, was der andere zuletzt getan hat. Wer nur nutzt, bekommt in der nächsten Woche selbst nichts angeboten.
 
-Entscheidend ist der **Schatten der Zukunft**: die Wahrscheinlichkeit, dass die Beziehung nach einer Woche weiterläuft. Erst ab einer Schwelle reicht die Drohung aus. Die Demo rechnet diese Schwelle exakt aus und prüft jede mögliche Abweichung, nicht nur einige. Kooperation ist dabei ein stabiler Zustand unter mehreren, keine Vorhersage.
+Entscheidend ist der **Schatten der Zukunft**: die Wahrscheinlichkeit, dass die Beziehung nach einer Woche weiterläuft. Erst ab einer Schwelle reicht die Drohung aus. Die Demo bestimmt diese Schwelle und prüft, ob irgendeine andere Strategie von der ersten Woche an mehr einbringt, nicht nur einige ausgewählte. Ob die Drohung selbst glaubwürdig ist, prüft sie nicht. Kooperation ist dabei ein stabiler Zustand unter mehreren, keine Vorhersage.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/tit-for-tat-erklaert.html)
         """
@@ -221,7 +220,7 @@ keep_value = devs[0]["value"]
 best_value = devs[-1]["value"]
 beating = [d["name"] for d in devs[1:-1] if d["value"] > keep_value + 1e-9]
 if best_value <= keep_value + 1e-9:
-    st.success(f"Keine Abweichung schlägt {label_a} gegen {label_b} bei δ = {fmt(settings.delta)}: die beste Antwort ist {label_a} selbst (Wert {fmt(keep_value)}).")
+    st.success(f"Keine Abweichung schlägt {label_a} gegen {label_b} bei δ = {fmt(settings.delta)}: {label_a} ist eine beste Antwort (Wert {fmt(keep_value)}), keine Strategie bringt mehr.")
 else:
     named = ", ".join(beating) if beating else "keine der drei festen Abweichungen, aber eine andere Strategie"
     st.warning(
@@ -260,6 +259,7 @@ st.markdown(
 | **Genau zwei feste Partner, immer dieselben** | Wechselnde Partner brauchen Reputation statt Gedächtnis: dieses Modell kennt weder Dritte noch Bündnisse. | - |
 | **Das Ende ist unbekannt (Fortsetzungswahrscheinlichkeit δ)** | Ein bekanntes Ende ändert die Rechnung: die Strafdrohung der letzten Runde fällt weg. δ ist hier eine Wahrscheinlichkeit, kein Zeitpräferenz-Faktor. | - |
 | **Gleichgewicht ist keine Vorhersage** | Es gibt viele Gleichgewichte (Immer-Defektieren immer); welches gespielt wird, sagt die Rechnung nicht. | `noregret-demo` zeigt, wie Spieler aus Erfahrung zu einem finden |
+| **Geprüft wird ab der ersten Woche** | Die Demo prüft das Gleichgewicht vom Start aus (Nash), nicht die Teilspielperfektheit: Ob die angedrohte Strafe selbst lohnt, wenn sie fällig wird, prüft sie nicht. | - |
 """
 )
 
@@ -306,13 +306,9 @@ $R/(1-\delta)$, also $\delta \ge (T-R)/(T-P)$. Das Abwechseln $D, C, D, C, \dots
 $\delta \ge (T-R)/(R-S)$. Zusammen: $\delta \ge \max\{(T-R)/(T-P),\,(T-R)/(R-S)\}$. Bei $5/3/1/0$ sind das $1/2$ und $2/3$. Gegen Grim Trigger
 fällt das Abwechseln weg (nach der ersten Defektion folgt Immer-$D$): $\delta \ge (T-R)/(T-P)$.
 
-**Literatur.** Axelrod und Hamilton (1981), *The Evolution of Cooperation*, Science 211, 1390–1396 (Tit-for-Tat im Turnier und als
-evolutionär stabile Strategie); Axelrod (1981), *The Emergence of Cooperation among Egoists*, American Political Science Review 75,
-306–318, und Axelrod (1984), *The Evolution of Cooperation*, Basic Books (Schwelle der „kollektiven Stabilität“ von Tit-for-Tat in
-Abhängigkeit von T, R, P, S; die Formel oben ist hier hergeleitet und exakt nachgerechnet, nicht aus dem Buch übernommen); Friedman (1971),
-*A Non-cooperative Equilibrium for Supergames*, Review of Economic Studies 38, 1–12 (Grim Trigger, bei Axelrod „Friedman“); Howard (1960),
-*Dynamic Programming and Markov Processes*, Technology Press und Wiley (Politikiteration; nur über Bibliografien bestätigt, nicht im
-Volltext gelesen).
+**Literatur.** Axelrod und Hamilton (1981), *The Evolution of Cooperation*, Science 211, 1390–1396: Tit-for-Tat gewann beide Runden des
+Computerturniers; dort auch die beiden Bedingungen oben (dort $w$ statt $\delta$) als Bedingung dafür, dass Tit-for-Tat evolutionär stabil ist.
+Sutton und Barto (2018), *Reinforcement Learning*, 2. Auflage, Abschnitt 4.3 (Politikiteration).
         """
     )
 

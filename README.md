@@ -3,8 +3,8 @@
 **[→ Demo live ausprobieren](https://sebastianhanisch-tit-for-tat-demo.streamlit.app/)**
 
 Erstes Stück der **Wiederholte-Spiele-Linie** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“.
-Wurzel der Linie. Vorgänger außerhalb der Linie ist [nash-demo](https://sebastianhanisch-nash-demo.streamlit.app/): dort ist das Spiel einmalig und Eigennutz gewinnt
-immer. Hier treffen sich dieselben zwei Spediteure **wieder**, und die Drohung der Vergeltung kann Kooperation stabil halten.
+Wurzel der Linie. Vorgänger außerhalb der Linie ist [nash-demo](https://sebastianhanisch-nash-demo.streamlit.app/): dort wählt jeder Lkw eigennützig
+ein Tor (ein Überlastungsspiel, kein Gefangenendilemma). Hier treffen sich dieselben zwei Spediteure **wieder**, und die Drohung der Vergeltung kann Kooperation stabil halten.
 
 Vehikel: **Rückladungstausch.** Zwei Spediteure fahren dieselbe Relation; jede Woche kann jeder eine Rückladung anbieten (kooperieren) oder die des anderen nur
 nutzen (defektieren). Auszahlungen je Woche in 100 EUR: T = 5 (nur nutzen), R = 3 (beide tauschen), P = 1 (keiner tauscht), S = 0 (angeboten, nichts bekommen);
@@ -40,7 +40,7 @@ Alle Zahlen bei T/R/P/S = 5/3/1/0, wenn nicht anders genannt.
 | Ab welchem δ hält Tit-for-Tat gegen Tit-for-Tat? | Ab δ = 2/3 (Raster: 0,67). Die engere Abweichung ist das **Abwechseln** von Defektion und Kooperation, nicht Immer-Defektieren (das schon ab 1/2 aufhört zu lohnen). | `test_threshold_of_tft_is_two_thirds_and_of_grim_one_half`, `test_tft_threshold_is_the_larger_of_the_two_deviations` |
 | Und Grim Trigger? | Schon ab δ = 1/2: Die Nachsicht von Tit-for-Tat (sofortige Rückkehr zur Kooperation) öffnet die Lücke, die Grim nicht hat. Bei δ = 0,60 hält Grim, Tit-for-Tat nicht. | `test_grim_holds_where_tft_does_not_at_delta_0_6` |
 | Wie viel gewinnt man durch Abweichen bei kurzem Schatten? | Bei δ = 0,40 (erwartete Dauer 1,7 Wochen) bringt die beste Abweichung 0,95 mehr als Tit-for-Tat gegen Tit-for-Tat; knapp unter der Schwelle (δ = 0,66) nur 0,04. | `test_short_shadow_preset_gain_is_095`, `test_just_below_the_tft_threshold_gain_is_004` |
-| Welche Abweichung lohnt bei δ = 0,80 nicht? | Gegen Tit-for-Tat bringen Immer-D 9,00, Abwechseln 13,89 und Einmal-D 14,60 gegen 15,00 für das Beibehalten; die beste Antwort aus allen Strategien ist Tit-for-Tat selbst. | `test_deviation_values_at_delta_0_8` |
+| Welche Abweichung lohnt bei δ = 0,80 nicht? | Gegen Tit-for-Tat bringen Immer-D 9,00, Abwechseln 13,89 und Einmal-D 14,60 gegen 15,00 für das Beibehalten; keine Strategie bringt mehr als das Beibehalten; Tit-for-Tat ist also eine beste Antwort, aber nicht die einzige (Immer kooperieren erreicht gegen Tit-for-Tat ebenfalls 15,00). | `test_deviation_values_at_delta_0_8` |
 | Wer hält überhaupt? | Immer defektieren bei jedem δ, Immer kooperieren nie. **Tit-for-Two-Tats und Pavlov halten bei 5/3/1/0 bei keinem δ gegen sich selbst:** Tit-for-Two-Tats lässt sich durch Abwechseln ausbeuten, Pavlov liegt genau auf dem Grenzfall 2R = T + P. Bei T = 4,5 hält Pavlov ab δ = 0,75. | `test_always_defect_is_an_equilibrium_at_every_delta_and_allc_never`, `test_tf2t_and_pavlov_are_never_a_symmetric_equilibrium_at_the_classic_payoffs`, `test_pavlov_threshold_is_three_quarters_when_t_is_4_5` |
 | Wie viele Gleichgewichte unter den sechs bei δ = 0,80? | Vier Paare: Immer-D/Immer-D, Tit-for-Tat/Tit-for-Tat, Tit-for-Tat/Grim, Grim/Grim. Kooperation ist ein Gleichgewicht unter mehreren, keine Vorhersage. | `test_four_equilibrium_pairs_at_delta_0_8` |
 | Was verliert Tit-for-Tat gegen Immer-D? | Nur die erste Woche: Wert 4,00 gegen 9,00 für den Defektierer bei δ = 0,80 (je Woche im Mittel 0,80 gegen 1,80). | `test_exploitation_preset_numbers` |
@@ -57,6 +57,7 @@ Der Plan der Linie nannte für Tit-for-Tat bei 5/3/1/0 die Schwelle δ ≥ 0,5. 
 - **Nur zwei feste Partner:** keine wechselnden Partner, keine Dritten, keine Bündnisse.
 - **δ ist eine Fortsetzungswahrscheinlichkeit.** Ein bekanntes Ende ändert die Rechnung; es ist hier nicht modelliert.
 - **Gleichgewicht ist keine Vorhersage:** viele Paare halten (Immer-Defektieren immer), welches gespielt wird, sagt die Rechnung nicht.
+- **Geprüft wird ab der ersten Woche** (Nash-Gleichgewicht), nicht die Teilspielperfektheit: ob die angedrohte Strafe selbst lohnt, wenn sie fällig wird, prüft die Demo nicht.
 - **Sechs wählbare Strategien**, die Gleichgewichtsprüfung läuft aber gegen alle denkbaren Antworten.
 
 ## Verifikation

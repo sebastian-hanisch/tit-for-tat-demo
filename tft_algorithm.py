@@ -8,7 +8,7 @@ Jede Regel ist eine eigene Funktion mit expliziten Ein- und Ausgaben (DEMO-PLAYB
 - `deviation_gain`         was Abweichen gegenüber dem Beibehalten bringt
 - `is_equilibrium`         Nash-Gleichgewicht der Wiederholung: keine Seite gewinnt durch irgendeine Abweichung
 - `equilibrium_threshold`  kleinstes δ, ab dem ein Paar auf dem δ-Raster ein Gleichgewicht ist
-- `axelrod_threshold`      die geschlossene Formel zum Vergleich (Axelrod 1984)
+- `axelrod_threshold`      die geschlossene Formel zum Vergleich (Axelrod und Hamilton 1981)
 
 `solve` im Sinn anderer Demos gibt es nicht: die Komposition steht in tft_evaluation.py."""
 
@@ -74,7 +74,7 @@ def evaluate_policy(opp: Automaton, game: Game, delta: float, policy: tuple[int,
 
 @lru_cache(maxsize=None)
 def best_response_policy(opp: Automaton, game: Game, delta: float) -> tuple[tuple[int, ...], float]:
-    """Beste Politik (Aktion je Zustand des Gegners) und ihr Wert gegen `opp`, per Politikiteration (Howard 1960).
+    """Beste Politik (Aktion je Zustand des Gegners) und ihr Wert gegen `opp`, per Politikiteration (Sutton und Barto 2018, Abschnitt 4.3).
 
     Der Gegner ist fest, also ist seine Zustandsmenge der gesamte relevante Zustand eines Entscheidungsprozesses. Das Maximum
     läuft über ALLE Strategien, nicht nur über die sechs Automaten der Demo. Bei Gleichstand bleibt die bisherige Aktion (Abbruch)."""
@@ -126,7 +126,7 @@ def equilibrium_threshold(a: Automaton, b: Automaton, game: Game, step: float = 
 def axelrod_threshold(game: Game, strategy: str) -> float:
     """Geschlossene δ-Schwelle des Gleichgewichts „beide spielen `strategy`“.
 
-    TFT: max{(T−R)/(T−P), (T−R)/(R−S)} (Axelrod 1984): Immer-D und das Abwechseln D, C sind die beiden gefährlichen Abweichungen.
+    TFT: max{(T−R)/(T−P), (T−R)/(R−S)} (Axelrod und Hamilton 1981): Immer-D und das Abwechseln D, C sind die beiden gefährlichen Abweichungen.
     Grim Trigger: (T−R)/(T−P): nach der ersten Defektion folgt Immer-D, also bleibt nur Immer-D als Abweichung."""
     t, r, p, s = game.t, game.r, game.p, game.s
     if strategy == "TFT":

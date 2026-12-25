@@ -60,6 +60,16 @@ def test_deviation_values_at_delta_0_8():
     assert rows["Beste Antwort (alle Strategien)"] == pytest.approx(15.0)
 
 
+def test_tft_is_not_the_only_best_answer_at_delta_0_8():
+    """README: Immer kooperieren erreicht gegen Tit-for-Tat ebenfalls den Bestwert 15,00."""
+    game = CLASSIC
+    tft = STRATEGIES["TFT"]
+    best = A.best_response_value(tft, game, 0.8)
+    assert best == pytest.approx(15.0)
+    assert A.discounted_value(STRATEGIES["ALLC"], tft, game, 0.8) == pytest.approx(best)
+    assert A.discounted_value(tft, tft, game, 0.8) == pytest.approx(best)
+
+
 def test_short_shadow_preset_gain_is_095():
     an = ev.analyse(ev.Settings(delta=0.40))
     assert not an.is_equilibrium
